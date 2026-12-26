@@ -1,3 +1,5 @@
+<img src="Thumbmatic.png" width="96" alt="Thumbmatic">
+
 # Thumbmatic for Windows
 
 Download [Thumbmatic.exe](https://github.com/orochi-codes/thumbmatic/releases/latest/download/Thumbmatic.exe) and open it to install for the current user and show the settings window. Open Thumbmatic from Start to change format switches or clear the local cache. Click Apply settings after changing the switches. Closing the window leaves the registrations active. Uninstall through Windows Settings > Apps to restore the previous per-user thumbnail handlers. Windows may keep loaded files locked until sign-out.
@@ -14,7 +16,7 @@ The x64 Rust DLL implements IThumbnailProvider, IInitializeWithItem and IInitial
 
 ## Build the Windows app
 
-Use x64 Windows with Rust MSVC and .NET Framework 4.x. The settings and installer window uses WinForms. Place bin/gswin64c.exe, bin/gsdll64.dll and doc/COPYING from the [Ghostscript 10.08.1 Windows release](https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs10081) under target/ghostscript. The local package uses the unmodified runtime and includes its license. [Ghostscript source](https://github.com/ArtifexSoftware/ghostpdl/tree/gs10081).
+Use x64 Windows, Rust with the MSVC toolchain, and the Windows 10 or 11 SDK (including rc.exe). The installer, native Win32 settings window, worker and Explorer provider are Rust binaries. Setup uses a compressed payload. The settings window uses GDI and waits for Windows messages and file notifications while idle. Place bin/gswin64c.exe, bin/gsdll64.dll and doc/COPYING from the [Ghostscript 10.08.1 Windows release](https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs10081) under target/ghostscript. The local package uses the unmodified runtime and includes its license. [Ghostscript source](https://github.com/ArtifexSoftware/ghostpdl/tree/gs10081).
 
 Run .\build.ps1 to create the compressed installer in target/release/Thumbmatic.exe. The installed settings app runs without an embedded installer. Updates preserve format switches, retire the previous path-based cache and remove components from superseded builds. Locked builds are retried at sign-in or when settings next opens. The settings app watches activity changes while open. Workers exit once the queue drains. To exercise the installed provider, run cargo run --release --example check -- followed by one or more file paths. The check asks Windows for a fresh thumbnail and reads the cache again after 1.4 seconds, then queries the registered COM provider directly.
 
